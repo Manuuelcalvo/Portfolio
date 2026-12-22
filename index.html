@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuel Calvo · Desarrollador full stack</title>
+<meta name="description" content="Desarrollo web full stack e infraestructura: Next.js, PHP, Node, Docker, Dokploy y Nginx Proxy Manager.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #000D53;
+    --paper: #FDFDFE;
+    --mist: #E8ECF8;
+    --accent: #4169E1;
+    --muted: #64748B;
+    --serif: "Newsreader", Georgia, serif;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 17px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 5vw, 48px);
+  }
+
+  /* Header */
+  .top { border-bottom: 1px solid var(--mist); }
+  .top .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+    padding-block: 18px;
+  }
+  .brand { font: 500 15px var(--mono); text-decoration: none; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+
+  /* Hero */
+  .hero { padding: clamp(56px, 10vw, 112px) 0 clamp(48px, 8vw, 96px); }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 320px);
+    gap: clamp(32px, 6vw, 72px);
+    align-items: end;
+  }
+  .eyebrow { font: 400 13px var(--mono); color: var(--muted); margin: 0 0 20px; }
+  h1 {
+    font: 500 clamp(48px, 8.5vw, 92px) / 1 var(--serif);
+    letter-spacing: -0.02em;
+    margin: 0 0 28px;
+  }
+  .lead {
+    font-size: clamp(19px, 2.4vw, 24px);
+    line-height: 1.45;
+    max-width: 34ch;
+    margin: 0 0 32px;
+  }
+  .avail { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); }
+  .avail::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 14px 22px;
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+    font: 500 15px var(--mono);
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .cta:hover, .cta:focus-visible { background: var(--accent); border-color: var(--accent); }
+  .cta span[aria-hidden="true"] { font-family: var(--sans); }
+  @media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
+  .portrait { margin: 0; }
+  .portrait img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center 35%;
+    background: var(--mist);
+  }
+  .portrait figcaption { font: 400 13px var(--mono); color: var(--muted); margin-top: 10px; }
+
+  /* Sections */
+  section { padding: clamp(48px, 8vw, 88px) 0; border-top: 1px solid var(--mist); }
+  h2 {
+    font: 400 13px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin: 0 0 40px;
+  }
+  p { margin: 0 0 14px; max-width: 62ch; }
+
+  /* Projects */
+  .project {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 12px 24px;
+    padding: 40px 0;
+    border-top: 1px solid var(--mist);
+  }
+  .project:first-child { border-top: 0; padding-top: 0; }
+  .idx { font: 400 14px var(--mono); color: var(--accent); padding-top: 8px; }
+  h3 {
+    font: 500 clamp(28px, 3.6vw, 38px) / 1.15 var(--serif);
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+  }
+  .kind { font-size: 15px; color: var(--muted); margin: 0 0 16px; }
+  .notes { margin: 0 0 16px; padding-left: 20px; max-width: 62ch; }
+  .notes li { margin-bottom: 6px; }
+  .stack { font: 400 14px / 1.5 var(--mono); margin-top: 16px; }
+
+  /* Infra flow */
+  .flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
+    align-items: center;
+    margin-top: 40px;
+  }
+  .node {
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    padding: 18px 20px;
+  }
+  .node .k {
+    display: block;
+    font: 500 11px var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .node strong { display: block; font: 500 18px / 1.3 var(--sans); margin-bottom: 6px; }
+  .node small { display: block; font: 400 13px / 1.5 var(--mono); color: var(--muted); }
+  .node.solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .node.solid .k { color: #9DB2F5; }
+  .node.solid small { color: #C9D3EE; }
+  .leaves { display: flex; flex-direction: column; gap: 12px; }
+  .conn { position: relative; height: 1px; background: var(--ink); }
+  .conn::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    top: -4px;
+    border-left: 6px solid var(--ink);
+    border-top: 4.5px solid transparent;
+    border-bottom: 4.5px solid transparent;
+  }
+  .flow-note { font: 400 13px var(--mono); color: var(--muted); margin: 16px 0 0; }
+
+  @media (max-width: 860px) {
+    .flow { grid-template-columns: 1fr; gap: 0; }
+    .conn { width: 1px; height: 28px; margin: 0 auto; }
+    .conn::after {
+      right: -4px;
+      top: auto;
+      bottom: -1px;
+      border-left: 4.5px solid transparent;
+      border-right: 4.5px solid transparent;
+      border-top: 6px solid var(--ink);
+      border-bottom: 0;
+    }
+  }
+
+  /* Experience */
+  .job {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 8px 32px;
+    padding: 28px 0;
+    border-top: 1px solid var(--mist);
+  }
+  .job:first-child { border-top: 0; padding-top: 0; }
+  .job time { font: 400 14px var(--mono); color: var(--muted); padding-top: 3px; }
+  .job h4 { font: 500 20px / 1.3 var(--sans); margin: 0 0 4px; }
+  .org { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
+  .job ul { margin: 0; padding-left: 20px; max-width: 62ch; }
+  .job li { margin-bottom: 6px; }
+
+  .edu { margin-top: 48px; }
+  .edu-item { display: grid; grid-template-columns: 200px 1fr; gap: 8px 32px; padding: 20px 0; border-top: 1px solid var(--mist); }
+  .edu-item time { font: 400 14px var(--mono); color: var(--muted); }
+  .edu-item strong { font-weight: 500; }
+
+  /* Stack */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 36px 32px;
+  }
+  .label { font: 500 13px var(--mono); color: var(--muted); margin: 0 0 10px; }
+  .stack-grid p { margin: 0; font-size: 16px; line-height: 1.7; }
+
+  /* Contact */
+  .mail {
+    font: 500 clamp(24px, 4.4vw, 44px) / 1.2 var(--serif);
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+    word-break: break-word;
+  }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 24px; font-size: 17px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 16px; }
+  .contact-row a, .links a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 4px; }
+
+  footer { border-top: 1px solid var(--mist); padding: 28px 0; font: 400 13px var(--mono); color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .portrait { max-width: 320px; }
+  }
+  @media (max-width: 640px) {
+    .project { grid-template-columns: 1fr; }
+    .idx { padding-top: 0; }
+    .job, .edu-item { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Manuel Calvo</a>
+    <nav aria-label="Principal">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#infraestructura">Infraestructura</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <header class="hero" id="inicio">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Desarrollador full stack · Buenos Aires, Argentina</p>
+          <h1>Manuel Calvo</h1>
+          <p class="lead">Construyo aplicaciones web y también la infraestructura donde corren: desde la interfaz hasta el contenedor, el proxy y el dominio.</p>
+          <p class="avail">Busco mi primer puesto como desarrollador junior, o proyectos freelance.</p>
+          <a class="cta" href="CV-Manuel-Calvo.pdf" target="_blank" rel="noopener">
+            Ver CV en PDF <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <figure class="portrait">
+          <!-- Reemplazar foto.jpg por tu imagen si cambiás el archivo -->
+          <img src="foto.jpg" alt="Manuel Calvo de traje, con credencial de Mesa de Presidencia, frente al Monumento a Mayo" width="1500" height="2000">
+        </figure>
+      </div>
+    </header>
+
+  </div>
+
+  <div class="wrap">
+    <section id="proyectos" aria-labelledby="t-proyectos">
+      <h2 id="t-proyectos">Proyectos</h2>
+
+      <article class="project">
+        <span class="idx">01</span>
+        <div>
+          <h3>Taller Gómez</h3>
+          <p class="kind">Sistema web para un taller mecánico · proyecto escolar, 2026</p>
+          <p>Turnos online, seguimiento de trabajos por estados, presupuestos y cobros. Tres roles con permisos distintos: cliente, mecánico y administrador.</p>
+          <ul class="notes">
+            <li>Aprobación de presupuestos por email mediante tokens de un solo uso.</li>
+            <li>Cobros con Mercado Pago, con confirmación por webhooks, y notificaciones con Brevo.</li>
+            <li>Seguridad: protección CSRF, límite de intentos de login y consultas preparadas contra inyección SQL.</li>
+          </ul>
+          <p class="stack">PHP 8 · API REST en Node.js / Express · MySQL · Docker en Dokploy</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <span class="idx">02</span>
+        <div>
+          <h3>deClubes</h3>
+          <p class="kind">Plataforma SaaS multi-tenant para administrar clubes · práctica profesionalizante, 2026</p>
+          <p>Aplicación para que cada club administre sus socios, sus espacios y sus comunicaciones desde un mismo sistema, con datos aislados por cliente.</p>
+          <ul class="notes">
+            <li>Módulos de gestión de publicidades y de acceso de socios mediante código QR.</li>
+            <li>App para socios en React Native, conectada al mismo backend.</li>
+          </ul>
+          <p class="stack">Next.js · React · TypeScript · React Native</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <span class="idx">03</span>
+        <div>
+          <h3>Data center escolar</h3>
+          <p class="kind">Infraestructura de la EEST N° 4 · Tec4.AR, 2026</p>
+          <p>Instalé la red y el rack del data center de la escuela, con software libre. Desde ahí se despliegan y administran los servicios de los alumnos.</p>
+          <p class="stack">Docker · Dokploy · Nginx Proxy Manager · XCP-ng · pfSense · VLAN · DNS</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="infraestructura" aria-labelledby="t-infra">
+      <h2 id="t-infra">Cómo llega una aplicación al usuario</h2>
+      <p>Las aplicaciones que armo no quedan solo en el código: las despliego, configuro el dominio y el proxy, y mantengo los servicios funcionando.</p>
+
+      <div class="flow" role="img" aria-label="Flujo: el usuario entra por DNS y Nginx Proxy Manager, pasa a Dokploy con Docker, y de ahí llega a Taller Gómez o a las máquinas virtuales del laboratorio.">
+        <div class="node">
+          <span class="k">Entrada</span>
+          <strong>Usuario</strong>
+          <small>Navegador o app</small>
+        </div>
+        <div class="conn" aria-hidden="true"></div>
+        <div class="node">
+          <span class="k">Proxy y DNS</span>
+          <strong>Nginx Proxy Manager</strong>
+          <small>dominio, certificado SSL, proxy inverso</small>
+        </div>
+        <div class="conn" aria-hidden="true"></div>
+        <div class="node solid">
+          <span class="k">Despliegue</span>
+          <strong>Dokploy + Docker</strong>
+          <small>contenedores y ciclo de despliegue</small>
+        </div>
+        <div class="conn" aria-hidden="true"></div>
+        <div class="leaves">
+          <div class="node">
+            <span class="k">Aplicación</span>
+            <strong>Taller Gómez</strong>
+            <small>PHP · Node/Express · MySQL</small>
+          </div>
+          <div class="node">
+            <span class="k">Laboratorio</span>
+            <strong>Máquinas virtuales</strong>
+            <small>XCP-ng, redes aisladas por alumno</small>
+          </div>
+        </div>
+      </div>
+      <p class="flow-note">Red del data center: pfSense y VLAN para segmentar el tráfico.</p>
+    </section>
+
+    <section id="experiencia" aria-labelledby="t-exp">
+      <h2 id="t-exp">Experiencia</h2>
+
+      <div class="job">
+        <time datetime="2026-05">May – dic. 2026</time>
+        <div>
+          <h4>Desarrollador full stack</h4>
+          <p class="org">deClubes · Chironte · práctica profesionalizante</p>
+          <ul>
+            <li>Desarrollo de la plataforma SaaS multi-tenant con Next.js, React y TypeScript.</li>
+            <li>Módulos de gestión de publicidades y de acceso de socios con QR.</li>
+            <li>App para socios en React Native.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <time datetime="2026-04">Abr. – dic. 2026</time>
+        <div>
+          <h4>Infraestructura y despliegue</h4>
+          <p class="org">Data center escolar (Tec4.AR) · EEST N° 4 · práctica profesionalizante</p>
+          <ul>
+            <li>Instalación de red y rack: cableado UTP, servidores, firewall, switch y data bank.</li>
+            <li>Docker y Dokploy para despliegue; Nginx Proxy Manager como proxy inverso y DNS.</li>
+            <li>Máquinas virtuales para alumnos, con redes aisladas por laboratorio.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="edu">
+        <div class="edu-item">
+          <time datetime="2026">En curso</time>
+          <div>
+            <strong>Ingeniería Informática</strong><br>
+            <span class="org">Universidad de Buenos Aires (UBA)</span>
+          </div>
+        </div>
+        <div class="edu-item">
+          <time datetime="2026">2020 – 2026</time>
+          <div>
+            <strong>Técnico en Programación</strong><br>
+            <span class="org">EEST N° 4 “Ricardo A. López”, Berazategui</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" aria-labelledby="t-stack">
+      <h2 id="t-stack">Tecnologías</h2>
+      <div class="stack-grid">
+        <div>
+          <p class="label">Front-end</p>
+          <p>HTML, CSS, JavaScript, TypeScript, Next.js, React, React Native, Bootstrap 5</p>
+        </div>
+        <div>
+          <p class="label">Back-end</p>
+          <p>PHP, Slim 4, Node.js, Express, Python, API REST</p>
+        </div>
+        <div>
+          <p class="label">Datos</p>
+          <p>SQL, MySQL, MariaDB</p>
+        </div>
+        <div>
+          <p class="label">Infraestructura</p>
+          <p>Docker, Dokploy, Nginx Proxy Manager, XCP-ng, pfSense, DNS, VLAN, Linux</p>
+        </div>
+        <div>
+          <p class="label">Herramientas</p>
+          <p>Git, GitHub, VS Code, Composer</p>
+        </div>
+        <div>
+          <p class="label">Idiomas</p>
+          <p>Español (nativo), inglés B1</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" aria-labelledby="t-contacto">
+      <h2 id="t-contacto">Contacto</h2>
+      <a class="mail" href="mailto:manuelcalvot4@gmail.com">manuelcalvot4@gmail.com</a>
+      <div class="contact-row">
+        <a href="tel:+5491153780238">+54 9 11 5378-0238</a>
+      </div>
+      <div class="contact-row links">
+        <!-- Reemplazar # por la URL de tu perfil -->
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Manuel Calvo · 2026</div>
+</footer>
+
+</body>
+</html>
