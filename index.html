@@ -92,15 +92,20 @@
   .cta:hover, .cta:focus-visible { background: var(--accent); border-color: var(--accent); }
   .cta span[aria-hidden="true"] { font-family: var(--sans); }
   @media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
-  .portrait { margin: 0; }
+  .portrait {
+    margin: 0;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 125px 125px 0 0;
+    background: var(--mist);
+  }
   .portrait img {
     display: block;
     width: 100%;
-    aspect-ratio: 3 / 4;
+    height: 100%;
     object-fit: cover;
-    object-position: center 30%;
-    background: var(--mist);
-    border-radius: 125px 125px 0 0;
+    transform: scale(1.6);
+    transform-origin: 50% 20%;
   }
   .portrait figcaption { font: 400 13px var(--mono); color: var(--muted); margin-top: 10px; }
 
